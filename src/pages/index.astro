@@ -96,7 +96,10 @@ const ult = abilities.findIndex(a => a.kind === 'Ultimate');
   <ol class="matches">
     {matches.map(m => (
       <li class:list={['match', m.result === 'LIVE' ? 'live' : m.result === 'FIRST BLOOD' ? 'first' : 'win']}>
-        <span class="res">{m.result}</span>
+        <div class="match-side">
+          <span class="res">{m.result}</span>
+          <span class:list={['co-logo', { wide: m.logo && m.logo.width > m.logo.height }]}>{m.logo ? <Image src={m.logo} alt="" height={80} /> : m.title[0]}</span>
+        </div>
         <div class="match-main"><h3>{m.title}</h3><p>{m.detail}</p></div>
         <p class="match-data"><span>{m.stack}</span><span>{m.field}</span><span>{m.dates}</span></p>
       </li>

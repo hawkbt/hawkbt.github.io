@@ -1,4 +1,8 @@
 // Everything you'll want to edit lives here.
+import gridDynamics from './assets/logos/griddynamics.webp';
+import subscribe from './assets/logos/subscribe.png';
+import keylimetie from './assets/logos/keylimetie.png';
+import whitePrompt from './assets/logos/whiteprompt.png';
 
 export const linkedin = 'https://www.linkedin.com/in/jaseb-meza';
 
@@ -22,13 +26,13 @@ export const abilities = [
     played: 'Grid Dynamics', stack: 'React · TypeScript · Docusaurus · Python' },
 ];
 
-// result: 'LIVE' | 'WIN' | 'FIRST BLOOD'. Newest first.
+// result: 'LIVE' | 'WIN' | 'FIRST BLOOD'. Newest first. No logo shows the company's initial.
 export const matches = [
-  { result: 'LIVE', title: 'Grid Dynamics', detail: 'Senior Software Engineer. Rebuilding the ads platform of a big tech client (NDA): campaign creation, ad groups and the creative library. Also built the docs app their whole engineering org uses.', stack: 'React · TS · Docusaurus', field: 'Ad-tech', dates: 'Jul 2025 – now' },
-  { result: 'WIN', title: 'SUBSCRIBE', detail: 'Software Engineer. Kept the custom component library running for a fintech platform used by 50,000+ financial advisors, and rebuilt its main data table.', stack: 'React · TS', field: 'Fintech', dates: '2024 – 2025' },
-  { result: 'WIN', title: 'Keylimetie', detail: 'Contract Frontend Developer. Came back to build the Jebbee CRM platform.', stack: 'React', field: 'CRM', dates: '2024' },
-  { result: 'WIN', title: 'White Prompt', detail: 'Software Engineer. About 6 projects for 3 clients: 4 pharmacy apps with patient and prescription data, and security dashboards on a NestJS and GraphQL backend.', stack: 'React · NestJS · GraphQL', field: 'Healthcare · Security', dates: '2020 – 2024' },
-  { result: 'WIN', title: 'Keylimetie', detail: 'Lead Frontend Developer. US sites from scratch in React, including a Mastercard golf site and a real estate listings platform.', stack: 'React · Google Maps', field: 'E-commerce · Real estate', dates: '2018 – 2020' },
+  { result: 'LIVE', title: 'Grid Dynamics', logo: gridDynamics, detail: 'Senior Software Engineer. Rebuilding the ads platform of a big tech client (NDA): campaign creation, ad groups and the creative library. Also built the docs app their whole engineering org uses.', stack: 'React · TS · Docusaurus', field: 'Ad-tech', dates: 'Jul 2025 – now' },
+  { result: 'WIN', title: 'SUBSCRIBE', logo: subscribe, detail: 'Software Engineer. Kept the custom component library running for a fintech platform used by 50,000+ financial advisors, and rebuilt its main data table.', stack: 'React · TS', field: 'Fintech', dates: '2024 – 2025' },
+  { result: 'WIN', title: 'Keylimetie', logo: keylimetie, detail: 'Contract Frontend Developer. Came back to build the Jebbee CRM platform.', stack: 'React', field: 'CRM', dates: '2024' },
+  { result: 'WIN', title: 'White Prompt', logo: whitePrompt, detail: 'Software Engineer. About 6 projects for 3 clients: 4 pharmacy apps with patient and prescription data, and security dashboards on a NestJS and GraphQL backend.', stack: 'React · NestJS · GraphQL', field: 'Healthcare · Security', dates: '2020 – 2024' },
+  { result: 'WIN', title: 'Keylimetie', logo: keylimetie, detail: 'Lead Frontend Developer. US sites from scratch in React, including a Mastercard golf site and a real estate listings platform.', stack: 'React · Google Maps', field: 'E-commerce · Real estate', dates: '2018 – 2020' },
   { result: 'FIRST BLOOD', title: 'Servicios Tecnifiser', detail: 'Frontend lead on a 9-person team in Caracas. Moved Venepress, a news site with about 500,000 visits a month, to React.', stack: 'React · JS', field: 'Media', dates: '2017 – 2018' },
 ];
 
