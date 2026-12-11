@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { Image, Font } from 'astro:assets';
+import { Image, Font, getImage } from 'astro:assets';
 import portrait from '../assets/portrait.jpg';
 import Logo from '../components/Logo.astro';
 import MuscleMap from '../components/MuscleMap.astro';
@@ -8,6 +8,8 @@ import AbilityIcon from '../components/AbilityIcon.astro';
 import TechIcon from '../components/TechIcon.astro';
 import { abilities, linkedin, matches, buildSteps, inventory, backpack, quests, shelf } from '../data';
 const ult = abilities.findIndex(a => a.kind === 'Ultimate');
+// Covers are optimized at build time; the note swaps in the picked one.
+const covers = await Promise.all(shelf.map(set => Promise.all(set.books.map(b => getImage({ src: b.cover, width: 180 })))));
 ---
 <html lang="en">
 <head>
@@ -162,7 +164,7 @@ const ult = abilities.findIndex(a => a.kind === 'Ultimate');
 <section id="quests" class="quests-sec"><div class="wrap">
   <h2>Side Quests</h2>
   <ul class="quests">
-    {quests.map(q => <li class="quest"><h3>{q.name} <span>{q.genre}</span></h3><p>{q.text}</p></li>)}
+    {quests.map(q => <li class="quest"><Image class:list={['quest-logo', { mono: q.mono }]} src={q.logo} alt="" height={96} /><h3>{q.name} <span>{q.genre}</span></h3><p>{q.text}</p></li>)}
   </ul>
 </div></section>
 
@@ -175,7 +177,7 @@ const ult = abilities.findIndex(a => a.kind === 'Ultimate');
           {set.books.map((b, bi) => (
             <button type="button" class="book" aria-pressed="false"
               style={`--i:${shelf.slice(0, si).reduce((n, s) => n + s.books.length, 0) + bi};--h:${set.hue};--l:${20 + (bi % 3) * 4}%;--bh:${Math.max(230 + ((bi * 37 + si * 23) % 60), b.title.length * 8 + 70)}px`}
-              data-title={b.title} data-meta={set.books.length > 1 ? `${set.saga} · book ${bi + 1} of ${set.books.length}` : set.author} data-note={b.note}>
+              data-cover={covers[si][bi].src} data-title={b.title} data-meta={set.books.length > 1 ? `${set.saga} · book ${bi + 1} of ${set.books.length}` : set.author} data-note={b.note}>
               <span>{b.title}</span><small>{set.books.length > 1 ? bi + 1 : ''}</small>
             </button>
           ))}
@@ -183,9 +185,12 @@ const ult = abilities.findIndex(a => a.kind === 'Ultimate');
       ))}
     </div>
     <div class="note" id="note" aria-live="polite">
-      <h3 id="note-title">Pick a book</h3>
-      <p class="note-meta" id="note-meta">Hover, tap or tab to one.</p>
-      <p id="note-text"></p>
+      <img class="note-cover" id="note-cover" src={covers[0][0].src} alt="" width="180" height="276" hidden>
+      <div>
+        <h3 id="note-title">Pick a book</h3>
+        <p class="note-meta" id="note-meta">Hover, tap or tab to one.</p>
+        <p id="note-text"></p>
+      </div>
     </div>
   </div>
 </div></section>
@@ -226,6 +231,7 @@ const ult = abilities.findIndex(a => a.kind === 'Ultimate');
   const shelfEl = document.getElementById('shelf')!;
   const card = document.getElementById('note')!;
   const [meta, title, text] = ['note-meta', 'note-title', 'note-text'].map(id => document.getElementById(id)!);
+  const cover = document.getElementById('note-cover') as HTMLImageElement;
   const books = [...document.querySelectorAll<HTMLButtonElement>('.book')];
 
   // Books slide onto the shelf once it scrolls into view.
@@ -237,6 +243,7 @@ const ult = abilities.findIndex(a => a.kind === 'Ultimate');
 
   const show = (b: HTMLButtonElement) => {
     meta.textContent = b.dataset.meta!; title.textContent = b.dataset.title!; text.textContent = b.dataset.note!;
+    cover.src = b.dataset.cover!; cover.hidden = false;
     card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap'); // restart the fade
   };
   shelfEl.addEventListener('mouseleave', () => { const picked = books.find(b => b.getAttribute('aria-pressed') === 'true'); if (picked) show(picked); });

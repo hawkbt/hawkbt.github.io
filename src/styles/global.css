@@ -197,6 +197,8 @@ section { padding: 128px 0; position: relative; }
 /* ---------- side quests: a quest log, not cards ---------- */
 .quests { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 56px; }
 .quest { padding: 22px 0; border-top: 1px solid var(--line); }
+.quest-logo { display: block; height: 48px; width: auto; max-width: 220px; object-fit: contain; object-position: left center; margin-bottom: 10px; }
+.quest-logo.mono { filter: brightness(0) invert(.92); }
 .quest h3 { font: 800 24px var(--cond); text-transform: uppercase; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .quest h3 span { font: 500 13px var(--mono); text-transform: none; color: #b8a3ef; }
 .quest p { color: var(--muted); margin-top: 4px; max-width: 52ch; }
@@ -218,7 +220,8 @@ section { padding: 128px 0; position: relative; }
 @media (hover: hover) { .book:hover { translate: 0 -16px; rotate: -3deg; filter: brightness(1.15); } }
 .book:focus-visible { outline-color: var(--gold); translate: 0 -16px; }
 .book[aria-pressed="true"] { translate: 0 -26px; filter: brightness(1.25); }
-.note { min-height: 140px; max-width: 46ch; padding-bottom: 12px; }
+.note { display: flex; gap: 22px; align-items: flex-start; min-height: 140px; max-width: 60ch; padding-bottom: 12px; }
+.note-cover { width: 110px; height: auto; flex: none; border-radius: 3px; box-shadow: 0 16px 30px -14px #000; }
 .note h3 { font: 800 30px/1.05 var(--cond); text-transform: uppercase; }
 .note-meta { font: 500 13px var(--mono); color: var(--gold); margin: 6px 0 10px; }
 .note p:last-child { color: var(--muted); }
@@ -239,7 +242,8 @@ footer { text-align: center; padding: 36px; color: var(--muted); font-size: 13px
   .portrait { max-width: 230px; order: -1; justify-self: start; }
   .ab-panel { grid-template-columns: auto minmax(0, 1fr); }
   .ab-stats { grid-column: 1 / -1; padding: 14px 0 0; border-left: 0; border-top: 1px solid var(--line); }
-  .note { position: sticky; bottom: 0; z-index: 5; max-width: none; min-height: 0; padding: 14px 16px 16px; margin-inline: -16px; background: #0d0b13f2; border-top: 1px solid var(--line); }
+  .note { position: sticky; bottom: 0; z-index: 5; max-width: none; min-height: 0; padding: 14px 16px 16px; margin-inline: -16px; background: #0d0b13f2; border-top: 1px solid var(--line); gap: 14px; }
+  .note-cover { width: 56px; }
   .loot { grid-template-columns: 1fr; }
   .item-card-wrap { position: static; }
   .match { grid-template-columns: 1fr; gap: 10px; }

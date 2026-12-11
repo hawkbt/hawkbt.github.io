@@ -3,6 +3,22 @@ import gridDynamics from './assets/logos/griddynamics.webp';
 import subscribe from './assets/logos/subscribe.png';
 import keylimetie from './assets/logos/keylimetie.png';
 import whitePrompt from './assets/logos/whiteprompt.png';
+import dota2 from './assets/games/dota2.png';
+import counterStrike from './assets/games/counterstrike.png';
+import dst from './assets/games/dst.png';
+import eldenRing from './assets/games/eldenring.png';
+import botw from './assets/games/botw.svg';
+import got from './assets/books/got.jpg';
+import cok from './assets/books/cok.jpg';
+import sos from './assets/books/sos.jpg';
+import ffc from './assets/books/ffc.jpg';
+import dwd from './assets/books/dwd.jpg';
+import notw from './assets/books/notw.jpg';
+import wmf from './assets/books/wmf.jpg';
+import slow from './assets/books/slow.jpg';
+import narrow from './assets/books/narrow.jpg';
+import godfather from './assets/books/godfather.jpg';
+import analyst from './assets/books/analyst.jpg';
 
 export const linkedin = 'https://www.linkedin.com/in/jaseb-meza';
 
@@ -33,7 +49,7 @@ export const matches = [
   { result: 'WIN', title: 'Keylimetie', logo: keylimetie, detail: 'Contract Frontend Developer. Came back to build the Jebbee CRM platform.', stack: 'React', field: 'CRM', dates: '2024' },
   { result: 'WIN', title: 'White Prompt', logo: whitePrompt, detail: 'Software Engineer. About 6 projects for 3 clients: 4 pharmacy apps with patient and prescription data, and security dashboards on a NestJS and GraphQL backend.', stack: 'React · NestJS · GraphQL', field: 'Healthcare · Security', dates: '2020 – 2024' },
   { result: 'WIN', title: 'Keylimetie', logo: keylimetie, detail: 'Lead Frontend Developer. US sites from scratch in React, including a Mastercard golf site and a real estate listings platform.', stack: 'React · Google Maps', field: 'E-commerce · Real estate', dates: '2018 – 2020' },
-  { result: 'FIRST BLOOD', title: 'Servicios Tecnifiser', detail: 'Frontend lead on a 9-person team in Caracas. Moved Venepress, a news site with about 500,000 visits a month, to React.', stack: 'React · JS', field: 'Media', dates: '2017 – 2018' },
+  { result: 'FIRST BLOOD', title: 'Technifiser', detail: 'Frontend lead on a 9-person team in Caracas. Moved Venepress, a news site with about 500,000 visits a month, to React.', stack: 'React · JS', field: 'Media', dates: '2017 – 2018' },
 ];
 
 export const buildSteps = [
@@ -68,34 +84,34 @@ export const backpack: Item[] = [
   { name: 'Docusaurus', icon: 'siDocusaurus', rarity: 'common', text: "The base of the docs app a big tech client's whole engineering org uses, with custom plugins." },
 ];
 
+// mono: a one-colour dark logo, drawn near-white so it reads on the dark page.
 export const quests = [
-  { genre: 'MOBA', name: 'Dota 2', text: 'Reading the team under pressure and knowing when not to fight.' },
-  { genre: 'Tactical FPS', name: 'Counter-Strike', text: 'Staying calm in a 1v3. Same energy as a prod incident.' },
-  { genre: 'Survival', name: "Don't Starve Together", text: 'Planning resources before winter. Also known as sprint planning.' },
-  { genre: 'Souls', name: 'Elden Ring', text: "Die forty times, learn the pattern, win once. That's debugging." },
-  { genre: 'Open world', name: 'Breath of the Wild', text: 'No tutorial, just a problem and a world to figure out.' },
-  { genre: 'Randomizer', name: 'Archipelago', text: 'Several games shuffled into one run, with friends unlocking each other. Chaos, the good kind.' },
+  { genre: 'MOBA', name: 'Dota 2', logo: dota2, text: 'Reading the team under pressure and knowing when not to fight.' },
+  { genre: 'Tactical FPS', name: 'Counter-Strike', logo: counterStrike, mono: true, text: 'Staying calm in a 1v3. Same energy as a prod incident.' },
+  { genre: 'Survival', name: "Don't Starve Together", logo: dst, mono: true, text: 'Planning resources before winter. Also known as sprint planning.' },
+  { genre: 'Souls', name: 'Elden Ring', logo: eldenRing, text: "Die forty times, learn the pattern, win once. That's debugging." },
+  { genre: 'Open world', name: 'Breath of the Wild', logo: botw, mono: true, text: 'No tutorial, just a problem and a world to figure out.' },
 ];
 
-// Grouped by saga. hue sets the spine color; note shows when a book is picked.
+// Grouped by saga. hue sets the spine color; note and cover show when a book is picked.
 export const shelf = [
   { saga: 'A Song of Ice and Fire', author: 'George R. R. Martin', hue: 8, books: [
-    { title: 'A Game of Thrones', note: 'Where it starts. The book tells you early that nobody is safe.' },
-    { title: 'A Clash of Kings', note: 'Five kings, one throne, and the map keeps getting bigger.' },
-    { title: 'A Storm of Swords', note: 'The one everyone warns you about. They are right.' },
-    { title: 'A Feast for Crows', note: 'Slower and half the cast is missing, but the world-building pays off.' },
-    { title: 'A Dance with Dragons', note: 'Still waiting for The Winds of Winter, like everyone else.' },
+    { title: 'A Game of Thrones', cover: got, note: 'Where it starts. The book tells you early that nobody is safe.' },
+    { title: 'A Clash of Kings', cover: cok, note: 'Five kings, one throne, and the map keeps getting bigger.' },
+    { title: 'A Storm of Swords', cover: sos, note: 'The one everyone warns you about. They are right.' },
+    { title: 'A Feast for Crows', cover: ffc, note: 'Slower and half the cast is missing, but the world-building pays off.' },
+    { title: 'A Dance with Dragons', cover: dwd, note: 'Still waiting for The Winds of Winter, like everyone else.' },
   ] },
   { saga: 'The Kingkiller Chronicle', author: 'Patrick Rothfuss', hue: 210, books: [
-    { title: 'The Name of the Wind', note: 'A legend tells his own story, and it beats the legend.' },
-    { title: "The Wise Man's Fear", note: 'Longer and stranger, and the magic still makes sense.' },
-    { title: 'The Slow Regard of Silent Things', note: 'One character, no dialogue, a whole book. Somehow it works.' },
-    { title: 'The Narrow Road Between Desires', note: 'A short one about Bast while Day Three keeps us waiting.' },
+    { title: 'The Name of the Wind', cover: notw, note: 'A legend tells his own story, and it beats the legend.' },
+    { title: "The Wise Man's Fear", cover: wmf, note: 'Longer and stranger, and the magic still makes sense.' },
+    { title: 'The Slow Regard of Silent Things', cover: slow, note: 'One character, no dialogue, a whole book. Somehow it works.' },
+    { title: 'The Narrow Road Between Desires', cover: narrow, note: 'A short one about Bast while Day Three keeps us waiting.' },
   ] },
   { saga: 'The Godfather', author: 'Mario Puzo', hue: 40, books: [
-    { title: 'The Godfather', note: 'Family, loyalty and business. Not always in that order.' },
+    { title: 'The Godfather', cover: godfather, note: 'Family, loyalty and business. Not always in that order.' },
   ] },
   { saga: 'The Analyst', author: 'John Katzenbach', hue: 275, books: [
-    { title: 'The Analyst', note: 'A psychoanalyst has 15 days to find out who wants him dead. Hard to put down.' },
+    { title: 'The Analyst', cover: analyst, note: 'A psychoanalyst has 15 days to find out who wants him dead. Hard to put down.' },
   ] },
 ];
