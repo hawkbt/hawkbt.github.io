@@ -200,7 +200,7 @@ const covers = await Promise.all(shelf.map(set => Promise.all(set.books.map(b =>
       ))}
     </div>
     <div class="note" id="note" aria-live="polite">
-      <img class="note-cover" id="note-cover" src={covers[0][0].src} alt="" loading="lazy" decoding="async" hidden>
+      <div class="note-cover" id="note-cover" hidden><img src={covers[0][0].src} alt="" width="180" height="270" loading="lazy" decoding="async"></div>
       <div>
         <h3 id="note-title">Pick a book</h3>
         <p class="note-meta" id="note-meta">Hover, tap or tab to one.</p>
@@ -223,7 +223,15 @@ const covers = await Promise.all(shelf.map(set => Promise.all(set.books.map(b =>
 <footer>Built with Astro. Not affiliated with Valve, Dota 2 or Wizards of the Coast.</footer>
 
 <script>
-  // Tabs for abilities and loot: click or arrow keys pick one, its panel shows.
+  // Skeleton: images that haven't arrived yet shimmer in their own box until they load.
+  document.querySelectorAll<HTMLImageElement>('img:not(.note-cover img)').forEach(img => {
+    if (img.complete && img.naturalWidth) return;
+    img.classList.add('skel');
+    const done = () => img.classList.remove('skel');
+    img.addEventListener('load', done, { once: true }); img.addEventListener('error', done, { once: true });
+  });
+
+  // Tabs for abilities, loot and side quests: click or arrow keys pick one, its panel shows.
   document.querySelectorAll<HTMLElement>('[data-tabs]').forEach(root => {
     const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
     const select = (t: HTMLButtonElement, focus = false) => {
@@ -246,19 +254,34 @@ const covers = await Promise.all(shelf.map(set => Promise.all(set.books.map(b =>
   const shelfEl = document.getElementById('shelf')!;
   const card = document.getElementById('note')!;
   const [meta, title, text] = ['note-meta', 'note-title', 'note-text'].map(id => document.getElementById(id)!);
-  const cover = document.getElementById('note-cover') as HTMLImageElement;
+  const coverFrame = document.getElementById('note-cover')!;
+  const cover = coverFrame.querySelector('img')!;
   const books = [...document.querySelectorAll<HTMLButtonElement>('.book')];
 
   // Books slide onto the shelf once it scrolls into view.
   const io = new IntersectionObserver(([e], io) => {
-    if (e.isIntersecting) { shelfEl.classList.add('in'); io.disconnect(); setTimeout(() => shelfEl.classList.add('done'), 1200); }
+    if (e.isIntersecting) {
+      shelfEl.classList.add('in'); io.disconnect(); setTimeout(() => shelfEl.classList.add('done'), 1200);
+      books.forEach(b => { new Image().src = b.dataset.cover!; }); // warm the cache so picking a book is instant
+    }
   }, { threshold: 0.3 });
   shelfEl.classList.add('armed'); // books only start hidden when this script runs
   io.observe(shelfEl);
 
   const show = (b: HTMLButtonElement) => {
     meta.textContent = b.dataset.meta!; title.textContent = b.dataset.title!; text.textContent = b.dataset.note!;
-    cover.src = b.dataset.cover!; cover.hidden = false;
+    coverFrame.hidden = false;
+    const url = b.dataset.cover!;
+    if (cover.getAttribute('src') !== url || !cover.complete) {
+      // Never show the previous book's cover: hide the image until the new one is decoded; the frame shimmers meanwhile.
+      cover.classList.add('is-loading'); coverFrame.classList.add('skel'); cover.src = url;
+      const settle = (ok: boolean) => {
+        if (cover.getAttribute('src') !== url) return; // another book was picked meanwhile
+        cover.classList.remove('is-loading'); coverFrame.classList.remove('skel');
+        coverFrame.hidden = !ok; // a failed download hides the frame instead of showing a broken image
+      };
+      cover.decode().then(() => settle(true), () => settle(false));
+    }
     card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap'); // restart the fade
   };
   shelfEl.addEventListener('mouseleave', () => { const picked = books.find(b => b.getAttribute('aria-pressed') === 'true'); if (picked) show(picked); });

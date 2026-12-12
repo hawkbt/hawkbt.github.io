@@ -225,7 +225,10 @@ section { padding: 128px 0; position: relative; }
 .book:focus-visible { outline-color: var(--gold); translate: 0 -16px; }
 .book[aria-pressed="true"] { translate: 0 -26px; filter: brightness(1.25); }
 .note { display: flex; gap: 22px; align-items: flex-start; min-height: 140px; max-width: 60ch; padding-bottom: 12px; }
-.note-cover { width: 110px; height: auto; flex: none; border-radius: 3px; box-shadow: 0 16px 30px -14px #000; }
+.note-cover { position: relative; width: 110px; aspect-ratio: 2 / 3; flex: none; border-radius: 3px; overflow: hidden; box-shadow: 0 16px 30px -14px #000; }
+.note-cover[hidden] { display: none; }
+.note-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .2s ease; }
+.note-cover img.is-loading { opacity: 0; }
 .note h3 { font: 800 30px/1.05 var(--cond); text-transform: uppercase; }
 .note-meta { font: 500 13px var(--mono); color: var(--gold); margin: 6px 0 10px; }
 .note p:last-child { color: var(--muted); }
@@ -283,6 +286,12 @@ footer { text-align: center; padding: 36px; color: var(--muted); font-size: 13px
   .book { width: 34px; }
   .book span { font-size: 12px; }
 }
+/* Skeleton: a soft shimmer where an image is still on its way. */
+.skel { background: linear-gradient(100deg, #221d31 30%, #2e2843 50%, #221d31 70%) 0 0 / 300% 100%; animation: shimmer 1.3s linear infinite; }
+img.skel { color: transparent; }
+img.skel.mono { filter: none; }
+@keyframes shimmer { to { background-position: -150% 0; } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before { animation: none !important; transition: none !important; }
   .shelf.armed:not(.in) .book { translate: none; opacity: 1; }
