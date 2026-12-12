@@ -163,9 +163,24 @@ const covers = await Promise.all(shelf.map(set => Promise.all(set.books.map(b =>
 
 <section id="quests" class="quests-sec"><div class="wrap">
   <h2>Side Quests</h2>
-  <ul class="quests">
-    {quests.map(q => <li class="quest"><Image class:list={['quest-logo', { mono: q.mono }]} src={q.logo} alt="" height={96} format="webp" /><h3>{q.name} <span>{q.genre}</span></h3><p>{q.text}</p></li>)}
-  </ul>
+  <div class="quest-log tabs" data-tabs>
+    <div class="quest-list" role="tablist" aria-label="Side quests" aria-orientation="vertical">
+      {quests.map((q, i) => (
+        <button type="button" role="tab" id={`q-tab-${i}`} aria-controls={`q-${i}`} aria-selected={String(i === 0)} tabindex={i === 0 ? 0 : -1} class="quest-tab">
+          <Image class:list={['q-mini', { mono: q.mono }]} src={q.logo} alt="" height={56} format="webp" />
+          <span>{q.name}</span>
+        </button>
+      ))}
+    </div>
+    {quests.map((q, i) => (
+      <div role="tabpanel" id={`q-${i}`} aria-labelledby={`q-tab-${i}`} class="quest-card" hidden={i !== 0}>
+        <Image class:list={['quest-logo', { mono: q.mono }]} src={q.logo} alt="" height={192} format="webp" />
+        <p class="quest-genre">{q.genre}</p>
+        <h3>{q.name}</h3>
+        <p>{q.text}</p>
+      </div>
+    ))}
+  </div>
 </div></section>
 
 <section id="library" class="library-sec"><div class="wrap">
