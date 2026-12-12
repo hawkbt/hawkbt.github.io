@@ -126,9 +126,6 @@ section { padding: 128px 0; position: relative; }
   border: 1px solid var(--line); font: 800 20px var(--cond); color: var(--muted); }
 .co-logo img { width: 100%; height: 100%; object-fit: contain; }
 /* wordmark logos: show only the mark at the left end */
-.co-logo.wide { position: relative; }
-/* the mark is the first ~11% of the wordmark: centre it and clip the letters */
-.co-logo.wide img { position: absolute; left: 50%; width: auto; height: 82%; max-width: none; translate: -5.5% 0; clip-path: inset(0 88.5% 0 0); }
 .match h3 { font: 600 24px/1.1 var(--cond); text-transform: uppercase; letter-spacing: .03em; }
 .match-main p { color: var(--muted); font-size: 15.5px; margin-top: 6px; max-width: 66ch; }
 .match-data { display: grid; gap: 4px; font: 400 13.5px var(--mono); color: var(--muted); text-align: right; }

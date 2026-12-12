@@ -5,9 +5,11 @@ import { defineConfig, fontProviders } from 'astro/config';
 const google = fontProviders.google();
 export default defineConfig({
   site: 'https://hawkbt.github.io',
+  // One page: inline the CSS so the first paint doesn't wait on a second request.
+  build: { inlineStylesheets: 'always' },
   fonts: [
-    { provider: google, name: 'Barlow Condensed', cssVariable: '--font-cond', weights: [500, 600, 800], fallbacks: ['sans-serif'] },
-    { provider: google, name: 'Barlow', cssVariable: '--font-body', weights: [400, 500, 600], fallbacks: ['sans-serif'] },
-    { provider: google, name: 'JetBrains Mono', cssVariable: '--font-mono', weights: [400, 600], fallbacks: ['monospace'] },
+    { provider: google, name: 'Barlow Condensed', cssVariable: '--font-cond', weights: [500, 600, 800], subsets: ['latin'], fallbacks: ['sans-serif'] },
+    { provider: google, name: 'Barlow', cssVariable: '--font-body', weights: [400, 500, 600], subsets: ['latin'], fallbacks: ['sans-serif'] },
+    { provider: google, name: 'JetBrains Mono', cssVariable: '--font-mono', weights: [400, 600], subsets: ['latin'], fallbacks: ['monospace'] },
   ],
 });

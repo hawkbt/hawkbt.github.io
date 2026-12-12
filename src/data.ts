@@ -7,7 +7,7 @@ import dota2 from './assets/games/dota2.png';
 import counterStrike from './assets/games/counterstrike.png';
 import dst from './assets/games/dst.png';
 import eldenRing from './assets/games/eldenring.png';
-import botw from './assets/games/botw.svg';
+import botw from './assets/games/botw.png';
 import got from './assets/books/got.jpg';
 import cok from './assets/books/cok.jpg';
 import sos from './assets/books/sos.jpg';

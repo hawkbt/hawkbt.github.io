@@ -19,8 +19,8 @@ const covers = await Promise.all(shelf.map(set => Promise.all(set.books.map(b =>
   <meta name="description" content="Senior full-stack engineer in Buenos Aires. 8 years of TypeScript: React on the front, NestJS, GraphQL and SQL behind it. Remote for US teams.">
   <meta name="theme-color" content="#0f0d16">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <Font cssVariable="--font-cond" preload />
-  <Font cssVariable="--font-body" />
+  <Font cssVariable="--font-cond" preload={[{ weight: 800 }]} />
+  <Font cssVariable="--font-body" preload={[{ weight: 400 }]} />
   <Font cssVariable="--font-mono" />
 </head>
 <body id="top">
@@ -57,7 +57,7 @@ const covers = await Promise.all(shelf.map(set => Promise.all(set.books.map(b =>
         <circle cx="100" cy="100" r="40" />
         <path d="M100 4v12M100 184v12M4 100h12M184 100h12M32 32l8 8M160 160l8 8M32 168l8-8M160 40l8-8" />
       </svg>
-      <Image src={portrait} alt="Illustrated portrait of Jaseb as a wizard, holding a spellbook with arcane light in his hand" width={460} height={460} loading="eager" />
+      <Image src={portrait} alt="Illustrated portrait of Jaseb as a wizard, holding a spellbook with arcane light in his hand" width={460} height={460} widths={[230, 345, 460]} sizes="(max-width: 960px) 230px, 400px" loading="eager" fetchpriority="high" />
     </div>
   </div>
 </header>
@@ -100,7 +100,7 @@ const covers = await Promise.all(shelf.map(set => Promise.all(set.books.map(b =>
       <li class:list={['match', m.result === 'LIVE' ? 'live' : m.result === 'FIRST BLOOD' ? 'first' : 'win']}>
         <div class="match-side">
           <span class="res">{m.result}</span>
-          <span class:list={['co-logo', { wide: m.logo && m.logo.width > m.logo.height }]}>{m.logo ? <Image src={m.logo} alt="" height={80} /> : m.title[0]}</span>
+          <span class="co-logo">{m.logo ? <Image src={m.logo} alt="" height={80} /> : m.title[0]}</span>
         </div>
         <div class="match-main"><h3>{m.title}</h3><p>{m.detail}</p></div>
         <p class="match-data"><span>{m.stack}</span><span>{m.field}</span><span>{m.dates}</span></p>
@@ -164,7 +164,7 @@ const covers = await Promise.all(shelf.map(set => Promise.all(set.books.map(b =>
 <section id="quests" class="quests-sec"><div class="wrap">
   <h2>Side Quests</h2>
   <ul class="quests">
-    {quests.map(q => <li class="quest"><Image class:list={['quest-logo', { mono: q.mono }]} src={q.logo} alt="" height={96} /><h3>{q.name} <span>{q.genre}</span></h3><p>{q.text}</p></li>)}
+    {quests.map(q => <li class="quest"><Image class:list={['quest-logo', { mono: q.mono }]} src={q.logo} alt="" height={96} format="webp" /><h3>{q.name} <span>{q.genre}</span></h3><p>{q.text}</p></li>)}
   </ul>
 </div></section>
 
@@ -185,7 +185,7 @@ const covers = await Promise.all(shelf.map(set => Promise.all(set.books.map(b =>
       ))}
     </div>
     <div class="note" id="note" aria-live="polite">
-      <img class="note-cover" id="note-cover" src={covers[0][0].src} alt="" width="180" height="276" hidden>
+      <img class="note-cover" id="note-cover" src={covers[0][0].src} alt="" loading="lazy" decoding="async" hidden>
       <div>
         <h3 id="note-title">Pick a book</h3>
         <p class="note-meta" id="note-meta">Hover, tap or tab to one.</p>
