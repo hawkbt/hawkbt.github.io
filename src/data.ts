@@ -43,13 +43,58 @@ export const abilities = [
 ];
 
 // result: 'LIVE' | 'WIN' | 'FIRST BLOOD'. Newest first. No logo shows the company's initial.
+// start/end are 'YYYY-MM'; end: null means current. points and skills show when the row is opened.
 export const matches = [
-  { result: 'LIVE', title: 'Grid Dynamics', logo: gridDynamics, detail: 'Senior Software Engineer. Rebuilding the ads platform of a big tech client (NDA): campaign creation, ad groups and the creative library. Also built the docs app their whole engineering org uses.', stack: 'React · TS · Docusaurus', field: 'Ad-tech', dates: 'Jul 2025 – now' },
-  { result: 'WIN', title: 'SUBSCRIBE', logo: subscribe, detail: 'Software Engineer. Kept the custom component library running for a fintech platform used by 50,000+ financial advisors, and rebuilt its main data table.', stack: 'React · TS', field: 'Fintech', dates: '2024 – 2025' },
-  { result: 'WIN', title: 'Keylimetie', logo: keylimetie, detail: 'Contract Frontend Developer. Came back to build the Jebbee CRM platform.', stack: 'React', field: 'CRM', dates: '2024' },
-  { result: 'WIN', title: 'White Prompt', logo: whitePrompt, detail: 'Software Engineer. About 6 projects for 3 clients: 4 pharmacy apps with patient and prescription data, and security dashboards on a NestJS and GraphQL backend.', stack: 'React · NestJS · GraphQL', field: 'Healthcare · Security', dates: '2020 – 2024' },
-  { result: 'WIN', title: 'Keylimetie', logo: keylimetie, detail: 'Lead Frontend Developer. US sites from scratch in React, including a Mastercard golf site and a real estate listings platform.', stack: 'React · Google Maps', field: 'E-commerce · Real estate', dates: '2018 – 2020' },
-  { result: 'FIRST BLOOD', title: 'Technifiser', detail: 'Frontend lead on a 9-person team in Caracas. Moved Venepress, a news site with about 500,000 visits a month, to React.', stack: 'React · JS', field: 'Media', dates: '2017 – 2018' },
+  { result: 'LIVE', title: 'Grid Dynamics', logo: gridDynamics, role: 'Senior Software Engineer', place: 'Remote', start: '2025-07', end: null,
+    detail: 'Rebuilding the ads platform of a big tech client (NDA): campaign creation, ad groups and the creative library. Also built the docs app their whole engineering org uses.',
+    points: [
+      'Ads platform rebrand: built campaign creation, ad group creation and the creative library, where advertisers upload, edit and manage images and other assets.',
+      'I own each flow end to end: the views, the API integration and the error handling.',
+      "Replaced a manual documentation process with an internal app the client's whole engineering org uses. It runs the full flow: create the repository, write and edit pages, review, and deploy.",
+      'Built it on Docusaurus with custom plugins, plus Python scripts for Docker image deploys and automated tests.',
+    ],
+    skills: ['React', 'TypeScript', 'Docusaurus', 'Python', 'Docker', 'API integration'], field: 'Ad-tech' },
+  { result: 'WIN', title: 'SUBSCRIBE', logo: subscribe, role: 'Software Engineer', place: 'New York · remote', start: '2024-07', end: '2025-06',
+    detail: 'Kept the custom component library running for a fintech platform used by 50,000+ financial advisors, and rebuilt its main data table.',
+    points: [
+      'Fintech platform for alternative investment funds: subscription documents, investor onboarding and compliance, used by 50,000+ financial advisors at 600 wealth firms.',
+      'Maintained the fully custom component library: navbar, sidebar, side panels, menus, buttons, typography and tooltips.',
+      'Rebuilt the main data table: multi-click row selection, row colors and saved state.',
+      'Fixed loading states, text overflow and style bugs across the library, and kept the React and TypeScript conventions the team followed.',
+    ],
+    skills: ['React', 'TypeScript', 'Design systems', 'Data tables', 'Figma'], field: 'Fintech' },
+  { result: 'WIN', title: 'Keylimetie', logo: keylimetie, role: 'Contract Frontend Developer', place: 'Chicago · remote', start: '2024-01', end: '2024-06',
+    detail: 'Came back to build the Jebbee CRM platform.',
+    points: [
+      'Built the Jebbee CRM platform.',
+      'Keylimetie brought me back for this contract after my first time there.',
+    ],
+    skills: ['React', 'TypeScript', 'CRM'], field: 'CRM' },
+  { result: 'WIN', title: 'White Prompt', logo: whitePrompt, role: 'Software Engineer', place: 'Delaware · remote', start: '2020-02', end: '2024-01',
+    detail: 'About 6 projects for 3 clients: 4 pharmacy apps with patient and prescription data, and security dashboards on a NestJS and GraphQL backend.',
+    points: [
+      'Medvantx (pharmacy): built 4 web apps from scratch that handled patient and prescription data: an e-commerce storefront, a provider management system, a patient portal (refills, saved cards, order history) and internal CRMs.',
+      'Settletop (security platform): built the frontend and part of the NestJS, GraphQL and SQL backend for a tool that scans code repositories. Each repository gets 4 sections and about 10 tabs of charts on vulnerabilities, builds, packages and libraries.',
+      'A Canadian delivery company: built components and features for the driver app.',
+      'Reviewed code and paired with junior developers, mentored one directly, did estimates and took part in architecture decisions.',
+    ],
+    skills: ['React', 'TypeScript', 'NestJS', 'GraphQL', 'SQL', 'Data visualization', 'Mentoring'], field: 'Healthcare · Security' },
+  { result: 'WIN', title: 'Keylimetie', logo: keylimetie, role: 'Lead Frontend Developer', place: 'Chicago · remote', start: '2018-07', end: '2020-02',
+    detail: 'US sites from scratch in React, including a Mastercard golf site and a real estate listings platform.',
+    points: [
+      'Led frontend on several US sites built from scratch in React: a Mastercard golf site, Dreamhouse Connect (a real estate listings platform) and e-commerce stores.',
+      'Added store locators and maps with geolocation and the Google Maps API.',
+      'Worked with small distributed teams across time zones.',
+    ],
+    skills: ['React', 'JavaScript', 'Google Maps API', 'E-commerce'], field: 'E-commerce · Real estate' },
+  { result: 'FIRST BLOOD', title: 'Technifiser', role: 'Frontend Developer and Team Lead', place: 'Caracas, Venezuela', start: '2017-07', end: '2018-07',
+    detail: 'Frontend lead on a 9-person team. Moved Venepress, a news site with about 500,000 visits a month, to React.',
+    points: [
+      'Led frontend on a 9-person team: CEO, backend, frontend, design, mobile and server.',
+      'Managed the other frontend developer, triaged bug reports and ran client meetings.',
+      'Moved legacy sites to React, including Venepress, a news site with about 500,000 visits a month.',
+    ],
+    skills: ['React', 'JavaScript', 'Team lead', 'Client meetings'], field: 'Media' },
 ];
 
 export const buildSteps = [

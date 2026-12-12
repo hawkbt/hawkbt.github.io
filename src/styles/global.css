@@ -1,6 +1,6 @@
 /* World: a wizard's match screen. Violet night, arcane blue for anything you can touch,
    gold only for legendary things, Radiant green / Dire red for results. */
-:root {
+:root { interpolate-size: allow-keywords;
   --night: #0f0d16; --panel: #1a1726; --panel-2: #241f35; --line: #352d4d;
   --text: #ebe7f3; --muted: #aaa2bf;
   --gold: #e0b96e; --arcane: #86abff; --violet: #8b6fd6; --radiant: #9dcc55; --dire: #ff7a66;
@@ -114,7 +114,7 @@ section { padding: 128px 0; position: relative; }
   radial-gradient(45% 60% at 0% 60%, #3f5a2033, transparent 70%),
   radial-gradient(45% 60% at 100% 20%, #6a221a33, transparent 70%), #0d0b13; }
 .matches { border-top: 1px solid var(--line); }
-.match { display: grid; grid-template-columns: 120px 1fr 260px; gap: 28px; align-items: start; padding: 26px 0; border-bottom: 1px solid var(--line);
+.match { border-bottom: 1px solid var(--line);
   animation: wipe linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
 @keyframes wipe { from { clip-path: inset(0 100% 0 0); } }
 .res { font: 800 15px/1 var(--cond); letter-spacing: .12em; padding: 9px 10px; text-align: center; border: 1px solid; }
@@ -126,10 +126,27 @@ section { padding: 128px 0; position: relative; }
   border: 1px solid var(--line); font: 800 20px var(--cond); color: var(--muted); }
 .co-logo img { width: 100%; height: 100%; object-fit: contain; }
 /* wordmark logos: show only the mark at the left end */
+/* Each match is an accordion: the row is the summary, details open below it. One open at a time (details[name]). */
+.match summary { display: grid; grid-template-columns: 120px 1fr 260px 24px; gap: 28px; align-items: start; padding: 26px 12px 26px 0;
+  cursor: pointer; list-style: none; transition: background-color .2s; }
+.match summary::-webkit-details-marker { display: none; }
+.match summary:hover { background: #ffffff06; }
+.chev { width: 10px; height: 10px; margin-top: 10px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); rotate: 45deg; transition: rotate .25s var(--ease-out); }
+.match details[open] .chev { rotate: -135deg; border-color: var(--arcane); }
+.match details::details-content { height: 0; overflow: clip; transition: height .35s var(--ease-out), content-visibility .35s allow-discrete; }
+.match details[open]::details-content { height: auto; }
+.match-role { font: 600 14px var(--cond); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-top: 4px; }
+.match-len { font-size: 12.5px; }
+.match-more { padding: 0 52px 28px 148px; }
+.match-place { font: 400 13.5px var(--mono); color: var(--muted); }
+.match-points { margin: 12px 0 0; padding-left: 18px; display: grid; gap: 8px; max-width: 70ch; font-size: 15.5px; }
+.match-points li::marker { color: var(--arcane); }
+.chips { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li { font: 500 13px var(--mono); padding: 5px 10px; border: 1px solid var(--line); background: var(--panel-2); color: var(--text); }
 .match h3 { font: 600 24px/1.1 var(--cond); text-transform: uppercase; letter-spacing: .03em; }
 .match-main p { color: var(--muted); font-size: 15.5px; margin-top: 6px; max-width: 66ch; }
 .match-data { display: grid; gap: 4px; font: 400 13.5px var(--mono); color: var(--muted); text-align: right; }
-.match-data span:last-child { color: var(--text); }
+.match-data span:nth-child(3) { color: var(--text); }
 
 /* ---------- featured build: the page's peak ---------- */
 .build-sec { background:
@@ -253,7 +270,10 @@ footer { text-align: center; padding: 36px; color: var(--muted); font-size: 13px
   .note-cover { width: 56px; }
   .loot { grid-template-columns: 1fr; }
   .item-card-wrap { position: static; }
-  .match { grid-template-columns: 1fr; gap: 10px; }
+  .match summary { grid-template-columns: 1fr 24px; gap: 10px; }
+  .match summary > :not(.chev) { grid-column: 1; }
+  .chev { grid-column: 2; grid-row: 1; }
+  .match-more { padding: 0 0 24px; }
   .match-side { display: flex; align-items: center; }
   .co-logo { width: 36px; height: 36px; }
   .res { justify-self: start; }
@@ -286,6 +306,16 @@ footer { text-align: center; padding: 36px; color: var(--muted); font-size: 13px
   .book { width: 34px; }
   .book span { font-size: 12px; }
 }
+/* Section titles rise out of a mask as they scroll into view (scroll-driven, no JS; browsers without it just show them). */
+@supports (animation-timeline: view()) {
+  main h2 { animation: title-in linear both; animation-timeline: view(); animation-range: entry 5% entry 85%; }
+}
+@keyframes title-in {
+  from { opacity: 0; translate: 0 .45em; clip-path: inset(0 0 100% 0); letter-spacing: .04em; }
+  60% { opacity: 1; }
+  to { clip-path: inset(0 0 -10% 0); }
+}
+
 /* Skeleton: a soft shimmer where an image is still on its way. */
 .skel { background: linear-gradient(100deg, #221d31 30%, #2e2843 50%, #221d31 70%) 0 0 / 300% 100%; animation: shimmer 1.3s linear infinite; }
 img.skel { color: transparent; }

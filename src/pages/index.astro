@@ -8,6 +8,16 @@ import AbilityIcon from '../components/AbilityIcon.astro';
 import TechIcon from '../components/TechIcon.astro';
 import { abilities, linkedin, matches, buildSteps, inventory, backpack, quests, shelf } from '../data';
 const ult = abilities.findIndex(a => a.kind === 'Ultimate');
+// 'YYYY-MM' -> 'Jul 2025'; length counts both end months, so Jul 2024 - Jun 2025 is 1 yr.
+// shortcut: "now" is the build date, so the current role's length updates on each deploy, not daily.
+const month = (ym: string) => new Date(`${ym}-01T00:00:00Z`).toLocaleString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const span = (start: string, end: string | null) => {
+  const [y1, m1] = start.split('-').map(Number);
+  const now = new Date();
+  const [y2, m2] = end ? end.split('-').map(Number) : [now.getUTCFullYear(), now.getUTCMonth() + 1];
+  const n = (y2 - y1) * 12 + (m2 - m1) + 1, y = Math.floor(n / 12), mo = n % 12;
+  return [y && `${y} yr${y > 1 ? 's' : ''}`, mo && `${mo} mo${mo > 1 ? 's' : ''}`].filter(Boolean).join(' ');
+};
 // Covers are optimized at build time; the note swaps in the picked one.
 const covers = await Promise.all(shelf.map(set => Promise.all(set.books.map(b => getImage({ src: b.cover, width: 180 })))));
 ---
@@ -98,12 +108,25 @@ const covers = await Promise.all(shelf.map(set => Promise.all(set.books.map(b =>
   <ol class="matches">
     {matches.map(m => (
       <li class:list={['match', m.result === 'LIVE' ? 'live' : m.result === 'FIRST BLOOD' ? 'first' : 'win']}>
-        <div class="match-side">
-          <span class="res">{m.result}</span>
-          <span class="co-logo">{m.logo ? <Image src={m.logo} alt="" height={80} /> : m.title[0]}</span>
-        </div>
-        <div class="match-main"><h3>{m.title}</h3><p>{m.detail}</p></div>
-        <p class="match-data"><span>{m.stack}</span><span>{m.field}</span><span>{m.dates}</span></p>
+        <details name="match">
+          <summary>
+            <div class="match-side">
+              <span class="res">{m.result}</span>
+              <span class="co-logo">{m.logo ? <Image src={m.logo} alt="" height={80} /> : m.title[0]}</span>
+            </div>
+            <div class="match-main"><h3>{m.title}</h3><p class="match-role">{m.role}</p><p>{m.detail}</p></div>
+            <p class="match-data">
+              <span>{m.skills.slice(0, 3).join(' · ')}</span><span>{m.field}</span>
+              <span>{month(m.start)} – {m.end ? month(m.end) : 'now'}</span><span class="match-len">{span(m.start, m.end)}</span>
+            </p>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="match-more">
+            <p class="match-place">{m.place}</p>
+            <ul class="match-points">{m.points.map(p => <li>{p}</li>)}</ul>
+            <ul class="chips" aria-label="Skills used">{m.skills.map(s => <li>{s}</li>)}</ul>
+          </div>
+        </details>
       </li>
     ))}
   </ol>
