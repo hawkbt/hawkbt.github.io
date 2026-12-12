@@ -60,6 +60,7 @@ export const matches = [
       'Fintech platform for alternative investment funds: subscription documents, investor onboarding and compliance, used by 50,000+ financial advisors at 600 wealth firms.',
       'Maintained the fully custom component library: navbar, sidebar, side panels, menus, buttons, typography and tooltips.',
       'Rebuilt the main data table: multi-click row selection, row colors and saved state.',
+      'Built the frontend of a new live communication feature, still in testing when I left: chat, notifications, document approvals and status updates for everyone working on a deal (funds, investors and anyone else with the right permissions).',
       'Fixed loading states, text overflow and style bugs across the library, and kept the React and TypeScript conventions the team followed.',
     ],
     skills: ['React', 'TypeScript', 'Design systems', 'Data tables', 'Figma'], field: 'Fintech' },
