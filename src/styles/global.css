@@ -138,7 +138,8 @@ section { padding: 128px 0; position: relative; }
 .match-role { font: 600 14px var(--cond); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-top: 4px; }
 .match-len { font-size: 12.5px; }
 .match-more { padding: 0 52px 28px 148px; }
-.match-place { font: 400 13.5px var(--mono); color: var(--muted); }
+.match-when { display: flex; flex-wrap: wrap; gap: 4px 18px; font: 400 13.5px var(--mono); color: var(--muted); }
+.match-when span:first-child { color: var(--text); }
 .match-points { margin: 12px 0 0; padding-left: 18px; display: grid; gap: 8px; max-width: 70ch; font-size: 15.5px; }
 .match-points li::marker { color: var(--arcane); }
 .chips { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }

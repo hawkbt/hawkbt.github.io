@@ -76,7 +76,6 @@ export const matches = [
     points: [
       'Medvantx (pharmacy): built 4 web apps from scratch that handled patient and prescription data: an e-commerce storefront, a provider management system, a patient portal (refills, saved cards, order history) and internal CRMs.',
       'Settletop (security platform): built the frontend and part of the NestJS, GraphQL and SQL backend for a tool that scans code repositories. Each repository gets 4 sections and about 10 tabs of charts on vulnerabilities, builds, packages and libraries.',
-      'A Canadian delivery company: built components and features for the driver app.',
       'Reviewed code and paired with junior developers, mentored one directly, did estimates and took part in architecture decisions.',
     ],
     skills: ['React', 'TypeScript', 'NestJS', 'GraphQL', 'SQL', 'Data visualization', 'Mentoring'], field: 'Healthcare · Security' },
